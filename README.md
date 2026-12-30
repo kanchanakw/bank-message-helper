@@ -85,8 +85,9 @@ You need the AWS CLI, an AWS account and a Gemini API key. The project uses the 
 3. Save the Gemini key in Parameter Store as a `SecureString` named `/bank-message-helper/gemini-api-key`. Never put it in a file.
 4. Create the shared resources:
    ```
-   aws cloudformation deploy --region ap-south-1 --stack-name bank-message-helper-platform --template-file infra/platform.yaml --capabilities CAPABILITY_IAM --parameter-overrides Bucket=YOUR_BUCKET GitHubRepository=OWNER/REPOSITORY
+   aws cloudformation deploy --region ap-south-1 --stack-name bank-message-helper-platform --template-file infra/platform.yaml --capabilities CAPABILITY_IAM --parameter-overrides Bucket=YOUR_BUCKET GitHubRepository=OWNER@OWNER_ID/REPOSITORY@REPOSITORY_ID
    ```
+   GitHub uses the ID numbers for repositories created after 15 July 2026. Older repositories use `OWNER/REPOSITORY`.
 5. In GitHub, open **Settings > Secrets and variables > Actions > Variables** and add these values from the stack outputs: `AWS_TRAIN_ROLE_ARN`, `AWS_DEPLOY_ROLE_ARN` and `SAGEMAKER_ROLE_ARN`.
 6. Create the app. Use the guardrail values from the stack outputs:
    ```

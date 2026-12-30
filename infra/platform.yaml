@@ -8,7 +8,7 @@ Parameters:
   GitHubRepository:
     Type: String
     Default: ''
-    Description: owner/name. Leave empty to skip the GitHub roles.
+    Description: owner@owner-id/name@repository-id. Older repositories use owner/name. Leave empty to skip the GitHub roles.
   CreateGitHubProvider:
     Type: String
     AllowedValues: ['true', 'false']
