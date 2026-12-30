@@ -124,6 +124,8 @@ To show a foundation model failure, run `python scripts/demo_failure.py on`. Run
 | Idea of checking JSON fields and word limits, and the forced failure setting | [Bedrock workshop](https://github.com/rav94/ai-signal-insight-action-workshop) | MIT |
 | Customer messages, in `data/` | [BANKING77](https://huggingface.co/datasets/PolyAI/banking77) by PolyAI | CC BY 4.0 |
 
+`data/synthetic_messages.json` has made-up messages with fake personal details. It is used to test the privacy and urgent rules.
+
 Changes to the data: the 77 labels were grouped into four teams, an urgent column was added, 1,000 training messages were chosen for each team (1,500 for card, with all urgent messages), and repeated test messages were removed.
 
 New in this project: the bank use case, team groups and urgent rule, three release rules, the rejected model test, training as a processing job, the serverless endpoint, hiding personal details, the bank safety rules, the Gemini connection, the failure handling and the tests.

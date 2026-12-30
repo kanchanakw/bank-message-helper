@@ -19,7 +19,7 @@ All personal details in these files are fake. AWS account numbers were removed.
 |---|---|
 | Foundation model works | [Live tests](04-live-app-tests.txt), tests 1 to 3 |
 | Output validation | [Validation code](../../app/checks.py), [app tests](../../tests/test_app.py), `test_bad_answers_are_refused` |
-| Personal details hidden | [Live tests](04-live-app-tests.txt), test 1. [Privacy code](../../app/privacy.py) |
+| Personal details hidden | [Live tests](04-live-app-tests.txt), test 1. [Privacy code](../../app/privacy.py), [synthetic test messages](../../data/synthetic_messages.json) |
 | Guardrails | [Guardrail tests](10-guardrail-tests.txt), [live tests](04-live-app-tests.txt), test 4 |
 | Safe failure | [Safe failure test](08-safe-failure.txt) |
 

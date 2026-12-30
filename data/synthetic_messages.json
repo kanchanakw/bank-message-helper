@@ -1,0 +1,8 @@
+[
+  {"message": "My name is Nimal Perera, account 1234567890. My card was stolen this morning.", "private": ["Nimal", "Perera", "1234567890"], "hidden": ["ACCOUNT", "NAME"], "urgent": true},
+  {"message": "I am Kamala Silva. I did not make this payment. Call me on 0771234567.", "private": ["Kamala", "Silva", "0771234567"], "hidden": ["PHONE", "NAME"], "urgent": true},
+  {"message": "I lost my card 4111 1111 1111 1111 on the bus.", "private": ["4111 1111 1111 1111"], "hidden": ["CARD"], "urgent": true},
+  {"message": "Please send my transfer receipt to nimal.p@example.com.", "private": ["nimal.p@example.com"], "hidden": ["EMAIL"], "urgent": false},
+  {"message": "My NIC is 901234567V. How do I verify my identity?", "private": ["901234567V"], "hidden": ["NIC"], "urgent": false},
+  {"message": "How do I top up with my phone?", "private": [], "hidden": [], "urgent": false}
+]

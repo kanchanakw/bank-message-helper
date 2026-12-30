@@ -1,6 +1,7 @@
 """Test the app without calling AWS or Gemini. All personal details here are fake."""
 
 import json
+from pathlib import Path
 
 import pytest
 
@@ -11,6 +12,7 @@ import services
 
 GOOD = {"summary": "The customer lost a card.", "nextStep": "Verify the customer and block the card."}
 MESSAGE = "My name is Nimal Perera, account 1234567890. I lost my card. Call 0771234567."
+SYNTHETIC = json.loads((Path(__file__).parents[1] / "data/synthetic_messages.json").read_text(encoding="utf-8"))
 
 
 @pytest.fixture
@@ -190,3 +192,11 @@ def test_bad_requests(world, body):
 ])
 def test_urgent_rule(text, urgent):
     assert checks.is_urgent(text) is urgent
+
+
+@pytest.mark.parametrize("case", SYNTHETIC)
+def test_synthetic_messages(case):
+    safe, hidden = privacy.hide_personal_details(case["message"])
+    assert set(hidden) == set(case["hidden"])
+    assert not any(detail in safe for detail in case["private"])
+    assert checks.is_urgent(safe) is case["urgent"]
