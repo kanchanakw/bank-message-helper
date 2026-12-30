@@ -1,0 +1,46 @@
+Safe failure test, 2026-12-30 12:31. The foundation model is turned off on purpose.
+
+Foundation model failure demo is on
+Sent: My name is Nimal Perera, account 1234567890. My card was stolen this morning.
+HTTP 200
+{
+  "messageId": "ae08b03d-3e61-4653-8ca1-db0e4238ad54",
+  "status": "NEEDS_PERSON",
+  "team": "card",
+  "priority": "urgent",
+  "score": 0.8336,
+  "modelVersion": "v2",
+  "message": "My name is [NAME], account [ACCOUNT]. My card was stolen this morning.",
+  "hiddenDetails": [
+    "ACCOUNT",
+    "NAME"
+  ],
+  "draft": null,
+  "note": "The assistant could not write a safe draft. Please read the message and handle it by hand.",
+  "problems": [
+    "assistant_unavailable"
+  ]
+}
+
+Foundation model failure demo is off
+Sent: My name is Nimal Perera, account 1234567890. My card was stolen this morning.
+HTTP 200
+{
+  "messageId": "f4d01c69-7f57-4610-8d19-b001f37ff62a",
+  "status": "READY",
+  "team": "card",
+  "priority": "urgent",
+  "score": 0.8336,
+  "modelVersion": "v2",
+  "message": "My name is [NAME], account [ACCOUNT]. My card was stolen this morning.",
+  "hiddenDetails": [
+    "ACCOUNT",
+    "NAME"
+  ],
+  "draft": {
+    "summary": "The customer reports that their bank card was stolen this morning and needs assistance regarding account [ACCOUNT].",
+    "nextStep": "Immediately block the stolen card to prevent unauthorized transactions and verify recent account activity with the customer."
+  },
+  "note": "Draft only. A staff member must check it.",
+  "problems": []
+}

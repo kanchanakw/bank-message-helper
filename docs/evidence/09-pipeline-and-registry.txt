@@ -1,0 +1,86 @@
+=== Pipeline run 5w0xnqacmpgy | 2026-12-30T12:02:45.012000+05:30 | Succeeded ===
+TrainModel	Succeeded	2026-12-30T12:02:45.449000+05:30	2026-12-30T12:07:48.593000+05:30
+EvaluateModel	Succeeded	2026-12-30T12:07:48.970000+05:30	2026-12-30T12:12:51.271000+05:30
+CheckReleaseRules	Succeeded	2026-12-30T12:12:52.005000+05:30	2026-12-30T12:12:52.303000+05:30
+RegisterModel	Succeeded	2026-12-30T12:12:52.999000+05:30	2026-12-30T12:12:54.949000+05:30
+Test report:
+{
+  "version": "v2",
+  "test_messages": 3078,
+  "urgent_test_messages": 159,
+  "metrics": {
+    "accuracy": 0.9496,
+    "lowest_team_recall": 0.9042,
+    "urgent_recall": 0.9748
+  },
+  "recall_by_team": {
+    "account": 0.9768,
+    "card": 0.9549,
+    "top_up": 0.9455,
+    "transfer": 0.9042
+  }
+}
+
+=== Pipeline run yy7d7olqykqv | 2026-12-30T11:05:18.652000+05:30 | Succeeded ===
+TrainModel	Succeeded	2026-12-30T11:05:19.278000+05:30	2026-12-30T11:10:22.622000+05:30
+EvaluateModel	Succeeded	2026-12-30T11:10:23.435000+05:30	2026-12-30T11:15:26.536000+05:30
+CheckReleaseRules	Succeeded	2026-12-30T11:15:26.967000+05:30	2026-12-30T11:15:27.179000+05:30
+RegisterModel	Succeeded	2026-12-30T11:15:27.441000+05:30	2026-12-30T11:15:28.824000+05:30
+Test report:
+{
+  "version": "v1",
+  "test_messages": 3079,
+  "urgent_test_messages": 160,
+  "metrics": {
+    "accuracy": 0.9419,
+    "lowest_team_recall": 0.9187,
+    "urgent_recall": 0.9125
+  },
+  "recall_by_team": {
+    "account": 0.9857,
+    "card": 0.9344,
+    "top_up": 0.9386,
+    "transfer": 0.9187
+  }
+}
+
+=== Pipeline run jaa15s994l8h | 2026-12-30T10:53:41.119000+05:30 | Failed ===
+TrainModel	Succeeded	2026-12-30T10:53:41.863000+05:30	2026-12-30T10:58:44.433000+05:30
+EvaluateModel	Succeeded	2026-12-30T10:58:44.912000+05:30	2026-12-30T11:03:47.140000+05:30
+CheckReleaseRules	Succeeded	2026-12-30T11:03:47.899000+05:30	2026-12-30T11:03:48.374000+05:30
+RegisterModel	Failed	2026-12-30T11:03:49.165000+05:30	2026-12-30T11:03:50.585000+05:30
+Test report:
+{
+  "version": "v1",
+  "test_messages": 3079,
+  "urgent_test_messages": 160,
+  "metrics": {
+    "accuracy": 0.9419,
+    "lowest_team_recall": 0.9187,
+    "urgent_recall": 0.9125
+  },
+  "recall_by_team": {
+    "account": 0.9857,
+    "card": 0.9344,
+    "top_up": 0.9386,
+    "transfer": 0.9187
+  }
+}
+
+=== Model Registry ===
+{
+    "Version": 1,
+    "Label": "v1",
+    "Approval": "Approved",
+    "Reason": "Scores reviewed. All three release rules passed.",
+    "Created": "2026-12-30T11:15:28.771000+05:30",
+    "Changed": "2026-12-30T11:22:14.604000+05:30"
+}
+{
+    "Version": 2,
+    "Label": "v2",
+    "Approval": "Approved",
+    "Reason": "Scores reviewed. Better for urgent messages than v1.",
+    "Created": "2026-12-30T12:12:54.887000+05:30",
+    "Changed": "2026-12-30T12:20:33.844000+05:30"
+}

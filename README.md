@@ -49,6 +49,8 @@ flowchart TD
   OUT -. blocked .-> HAND
 ```
 
+The results of all tests are in [docs/evidence](docs/evidence/README.md). The design choices are in the [decision note](docs/decision-note.md).
+
 ## Folders
 
 | Folder | What is inside |
@@ -112,7 +114,7 @@ python scripts/send_message.py "I lost my card" --unsigned
 
 The first request works. The second one has no signature, so it gets HTTP 403.
 
-To show a foundation model failure, deploy the app again with `ForceFoundationModelFailure=true`.
+To show a foundation model failure, run `python scripts/demo_failure.py on`. Run it again with `off` when you finish.
 
 ## Reused work and my own work
 
