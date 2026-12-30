@@ -16,7 +16,7 @@ This is a student project for the Applied AI Deployment assessment. All personal
 flowchart LR
   DATA[BANKING77 data<br/>grouped into 4 teams] --> TRAIN
   subgraph PIPE[SageMaker Pipeline]
-    TRAIN[Train] --> EVAL[Test on<br/>3,079 new messages] --> RULES{All 3 release<br/>rules passed?}
+    TRAIN[Train] --> EVAL[Test on<br/>3,078 new messages] --> RULES{All 3 release<br/>rules passed?}
   end
   RULES -- No --> STOP[Run fails<br/>nothing is registered]
   RULES -- Yes --> REG[Model Registry<br/>waiting for approval]
@@ -121,7 +121,7 @@ To show a foundation model failure, deploy the app again with `ForceFoundationMo
 | Idea of checking JSON fields and word limits, and the forced failure setting | [Bedrock workshop](https://github.com/rav94/ai-signal-insight-action-workshop) | MIT |
 | Customer messages, in `data/` | [BANKING77](https://huggingface.co/datasets/PolyAI/banking77) by PolyAI | CC BY 4.0 |
 
-Changes to the data: the 77 labels were grouped into four teams, an urgent column was added, 1,000 training messages were chosen for each team, and one repeated test message was removed.
+Changes to the data: the 77 labels were grouped into four teams, an urgent column was added, 1,000 training messages were chosen for each team (1,500 for card, with all urgent messages), and repeated test messages were removed.
 
 New in this project: the bank use case, team groups and urgent rule, three release rules, the rejected model test, training as a processing job, the serverless endpoint, hiding personal details, the bank safety rules, the Gemini connection, the failure handling and the tests. An AI assistant (Claude) helped to write the code and documents.
 

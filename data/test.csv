@@ -1431,7 +1431,6 @@ I think someone got my card details and used it because there are transactions i
 Someone else used my card!,card,yes
 I believe someone is using my card without my agreement!,card,yes
 "If I feel someone has my card information, can I get a new card?",card,yes
-"There are a few transaction that I don't recognize, I think someone managed to get my card details and use it.",card,yes
 I think someone has access to my card numbers that shouldn't.,card,yes
 I think my child used my card while I wasn't home.,card,yes
 What do I do if I think someone managed to get my card information?,card,yes
@@ -1473,7 +1472,6 @@ Where can I withdrawal my money?,card,no
 What are the ATMs that will accept this card?,card,no
 What ATMs will accept this type of card?,card,no
 Where can I find an ATM to use this card?,card,no
-At which ATMs can I use this card?,card,no
 Are there certain ATMs that I can use this card at?,card,no
 Do you know the closest ATM?,card,no
 Can I use this card at an ATM?,card,no
@@ -3069,6 +3067,7 @@ Can you tell me what countries you operate in?,account,no
 What countries will my card be supported in?,account,no
 Do you have a list of countries you operate in?,account,no
 In what countries do you do business?,account,no
+I don't live in the UK. Can I still get a card?,account,no
 Where do you support?,account,no
 Am I able to get a card in EU?,account,no
 What countries do you currently do business in?,account,no

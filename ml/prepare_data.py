@@ -1,7 +1,8 @@
 """Create the project train and test files from the original BANKING77 files.
 
-Training uses the same number of messages for each team. Testing keeps every row of the
-original BANKING77 test file, so the test messages are never used for training.
+Training uses 1,000 messages for each team, but 1,500 for the card team because it covers 40 of
+the 77 labels. All urgent messages are kept, so the model learns them well. Testing keeps every
+row of the original BANKING77 test file, except messages that are also in the training data.
 """
 
 import argparse
@@ -12,6 +13,7 @@ import random
 from labels import GROUPS, TEAM_BY_LABEL, URGENT_LABELS
 
 SEED = 42
+MESSAGES = {"card": 1500, "transfer": 1000, "top_up": 1000, "account": 1000}
 
 
 def read_rows(path):
@@ -30,14 +32,13 @@ def read_rows(path):
     ]
 
 
-def balance(rows, per_team):
+def choose_training_rows(rows):
     chooser = random.Random(SEED)
     chosen = []
     for team in GROUPS:
-        team_rows = [row for row in rows if row["team"] == team]
-        if len(team_rows) < per_team:
-            raise ValueError(f"Only {len(team_rows)} rows for {team}")
-        chosen += chooser.sample(team_rows, per_team)
+        urgent = [row for row in rows if row["team"] == team and row["urgent"] == "yes"]
+        normal = [row for row in rows if row["team"] == team and row["urgent"] == "no"]
+        chosen += urgent + chooser.sample(normal, MESSAGES[team] - len(urgent))
     chooser.shuffle(chosen)
     return chosen
 
@@ -54,10 +55,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, required=True, help="folder with train.csv and test.csv")
     parser.add_argument("--out", type=Path, default=Path(__file__).resolve().parents[1] / "data")
-    parser.add_argument("--per-team", type=int, default=1000)
     args = parser.parse_args()
 
-    train = balance(read_rows(args.source / "train.csv"), args.per_team)
+    train = choose_training_rows(read_rows(args.source / "train.csv"))
     test = read_rows(args.source / "test.csv")
     train_texts = {row["text"].lower() for row in train}
     clean_test = [row for row in test if row["text"].lower() not in train_texts]
