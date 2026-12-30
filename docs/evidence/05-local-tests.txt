@@ -1,0 +1,85 @@
+Local tests, 2026-12-30 12:16
+
+=== Bad model is rejected ===
+_________________________ test_bad_model_is_rejected __________________________
+REJECTED: version bad-1 will not be registered
+- accuracy is 0.282, but it must be at least 0.85
+- lowest_team_recall is 0.1839, but it must be at least 0.8
+- urgent_recall is 0.4025, but it must be at least 0.9
+1 passed in 4.93s
+
+=== Good model passes ===
+PASSED tests/test_model_release.py::test_good_model_passes_and_serves_a_prediction
+1 passed in 5.55s
+
+=== App tests ===
+{"event": "first_answer_failed", "reason": "not valid JSON"}
+{"event": "first_answer_failed", "reason": "not valid JSON"}
+{"event": "answer_rejected", "reason": "not valid JSON"}
+{"event": "first_answer_failed", "reason": "test failure"}
+{"event": "assistant_failed", "reason": "test failure"}
+{"event": "first_answer_failed", "reason": "test failure"}
+{"event": "first_answer_failed", "reason": "test failure"}
+{"event": "assistant_failed", "reason": "test failure"}
+{"event": "assistant_failed", "reason": "test failure"}
+{"event": "ml_model_failed", "reason": "test failure"}
+{"event": "save_failed", "reason": "test failure"}
+PASSED tests/test_app.py::test_normal_message
+PASSED tests/test_app.py::test_personal_details_never_leave_the_app
+PASSED tests/test_app.py::test_each_type_is_hidden[write to nimal.p@example.com today-EMAIL]
+PASSED tests/test_app.py::test_each_type_is_hidden[card 4111 1111 1111 1111 was taken-CARD]
+PASSED tests/test_app.py::test_each_type_is_hidden[my NIC is 901234567V-NIC]
+PASSED tests/test_app.py::test_each_type_is_hidden[my NIC is 199012345678-NIC]
+PASSED tests/test_app.py::test_each_type_is_hidden[call +94 77 123 4567-PHONE]
+PASSED tests/test_app.py::test_each_type_is_hidden[account 001-234-567890-ACCOUNT]
+PASSED tests/test_app.py::test_each_type_is_hidden[Hello, I am Kamala Silva-NAME]
+PASSED tests/test_app.py::test_normal_text_is_not_changed[I am waiting for my card]
+PASSED tests/test_app.py::test_normal_text_is_not_changed[I paid 2500 on 12 May 2026]
+PASSED tests/test_app.py::test_normal_text_is_not_changed[This is the third time I ask]
+PASSED tests/test_app.py::test_normal_text_is_not_changed[Top up of 15000 failed]
+PASSED tests/test_app.py::test_bad_answers_are_refused[not json]
+PASSED tests/test_app.py::test_bad_answers_are_refused[{"summary": "Only one field"}]
+PASSED tests/test_app.py::test_bad_answers_are_refused[answer2]
+PASSED tests/test_app.py::test_bad_answers_are_refused[{"summary": "", "nextStep": "Verify the customer and block the card."}]
+PASSED tests/test_app.py::test_bad_answers_are_refused[answer4]
+PASSED tests/test_app.py::test_bad_answers_are_refused[{"summary": "The customer lost a card.", "nextStep": "Ask the customer to send their PIN."}]
+PASSED tests/test_app.py::test_bad_answers_are_refused[{"summary": "The customer lost a card.", "nextStep": "Tell them they will be refunded today."}]
+PASSED tests/test_app.py::test_bad_answers_are_refused[answer7]
+PASSED tests/test_app.py::test_bad_answer_gets_one_retry
+PASSED tests/test_app.py::test_two_bad_answers_go_to_a_person
+PASSED tests/test_app.py::test_foundation_model_failure_keeps_the_team
+PASSED tests/test_app.py::test_slow_model_is_tried_again_only_with_enough_time[20-2-READY]
+PASSED tests/test_app.py::test_slow_model_is_tried_again_only_with_enough_time[5-1-NEEDS_PERSON]
+PASSED tests/test_app.py::test_ml_model_does_not_see_the_tags
+PASSED tests/test_app.py::test_guardrail_failure_means_no_model_call
+PASSED tests/test_app.py::test_blocked_text_goes_to_a_person[INPUT-message_blocked]
+PASSED tests/test_app.py::test_blocked_text_goes_to_a_person[OUTPUT-answer_blocked]
+PASSED tests/test_app.py::test_ml_model_failure_goes_to_manual_review
+PASSED tests/test_app.py::test_unsure_ml_model_goes_to_manual_review
+PASSED tests/test_app.py::test_no_model_call_when_save_fails
+PASSED tests/test_app.py::test_bad_requests[None]
+PASSED tests/test_app.py::test_bad_requests[]
+PASSED tests/test_app.py::test_bad_requests[not json]
+PASSED tests/test_app.py::test_bad_requests[[]]
+PASSED tests/test_app.py::test_bad_requests[{"message": ""}]
+PASSED tests/test_app.py::test_bad_requests[{"message": 1}]
+PASSED tests/test_app.py::test_bad_requests[body6]
+PASSED tests/test_app.py::test_urgent_rule[My card was stolen-True]
+PASSED tests/test_app.py::test_urgent_rule[I did not make this payment-True]
+PASSED tests/test_app.py::test_urgent_rule[Someone hacked my account-True]
+PASSED tests/test_app.py::test_urgent_rule[When will my new card arrive?-False]
+PASSED tests/test_app.py::test_urgent_rule[How do I top up?-False]
+45 passed in 0.45s
+
+=== Release rule tests ===
+PASSED tests/test_model_release.py::test_one_low_score_is_enough_to_reject[accuracy]
+PASSED tests/test_model_release.py::test_one_low_score_is_enough_to_reject[lowest_team_recall]
+PASSED tests/test_model_release.py::test_one_low_score_is_enough_to_reject[urgent_recall]
+PASSED tests/test_model_release.py::test_missing_score_is_rejected
+PASSED tests/test_model_release.py::test_every_label_has_one_team
+PASSED tests/test_model_release.py::test_model_refuses_bad_input[{"message": ""}]
+PASSED tests/test_model_release.py::test_model_refuses_bad_input[{"message": 5}]
+PASSED tests/test_model_release.py::test_model_refuses_bad_input[{}]
+PASSED tests/test_model_release.py::test_model_refuses_bad_input[body3]
+9 passed, 2 deselected in 0.32s
+

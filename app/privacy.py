@@ -29,5 +29,10 @@ def hide_personal_details(text):
     return text, found
 
 
+def remove_tags(text):
+    """Remove tags such as [ACCOUNT], so the word inside does not affect the ML model."""
+    return " ".join(re.sub(r"\[[A-Z]+\]", " ", text).split())
+
+
 def has_personal_details(text):
     return bool(hide_personal_details(text)[1])

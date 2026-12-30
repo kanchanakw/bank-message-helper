@@ -116,6 +116,36 @@ def test_foundation_model_failure_keeps_the_team(world, monkeypatch):
     assert body["problems"] == ["assistant_unavailable"]
 
 
+class Clock:
+    def __init__(self, seconds):
+        self.seconds = seconds
+
+    def get_remaining_time_in_millis(self):
+        return self.seconds * 1000
+
+
+@pytest.mark.parametrize(("seconds", "calls", "status"), [(20, 2, "READY"), (5, 1, "NEEDS_PERSON")])
+def test_slow_model_is_tried_again_only_with_enough_time(world, monkeypatch, seconds, calls, status):
+    asked = []
+
+    def slow_once(message):
+        asked.append(message)
+        if len(asked) == 1:
+            fail()
+        return json.dumps(GOOD)
+
+    monkeypatch.setattr(services, "ask_foundation_model", slow_once)
+    response = handler.lambda_handler({"body": json.dumps({"message": MESSAGE})}, Clock(seconds))
+    assert (len(asked), json.loads(response["body"])["status"]) == (calls, status)
+
+
+def test_ml_model_does_not_see_the_tags(world):
+    send()
+    for_ml, for_assistant = world["sent"]
+    assert "[" not in for_ml
+    assert "[ACCOUNT]" in for_assistant
+
+
 def test_guardrail_failure_means_no_model_call(world, monkeypatch):
     monkeypatch.setattr(services, "screen", fail)
     _, body = send()

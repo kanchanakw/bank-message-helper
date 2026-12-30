@@ -7,10 +7,12 @@ import os
 import uuid
 
 from checks import InvalidAnswer, check_answer, is_urgent
-from privacy import hide_personal_details
+from privacy import hide_personal_details, remove_tags
 import services
 
 MAX_CHARS = 2000
+# Time needed for one more foundation model call and the last guardrail check.
+RETRY_SECONDS = services.FM_SECONDS + 4
 TEAMS = {"card", "transfer", "top_up", "account"}
 BY_HAND = "The assistant could not write a safe draft. Please read the message and handle it by hand."
 
@@ -44,7 +46,7 @@ def read_message(event):
 def pick_team(message, problems):
     """Use the ML model. A failure or a low score sends the message to a person."""
     try:
-        result = services.choose_team(message)
+        result = services.choose_team(remove_tags(message) or message)
     except services.ServiceError as error:
         problems.append("ml_model_unavailable")
         log("ml_model_failed", reason=str(error))
@@ -58,22 +60,25 @@ def pick_team(message, problems):
     return result
 
 
-def write_draft(message, problems):
+def ask_with_one_retry(message, seconds_left):
+    """Return a checked answer. Try once more only if there is enough time."""
+    try:
+        return check_answer(services.ask_foundation_model(message))
+    except (InvalidAnswer, services.ServiceError) as error:
+        log("first_answer_failed", reason=str(error))
+        if seconds_left() < RETRY_SECONDS:
+            raise
+    return check_answer(services.ask_foundation_model(message))
+
+
+def write_draft(message, problems, seconds_left):
     """Return a checked draft, or None when a person must write it."""
     try:
         blocked, safe_message = services.screen(message, "INPUT")
         if blocked:
             problems.append("message_blocked")
             return None
-        for attempt in (1, 2):
-            try:
-                answer = check_answer(services.ask_foundation_model(safe_message))
-                break
-            except InvalidAnswer as error:
-                log("answer_rejected", attempt=attempt, reason=str(error))
-        else:
-            problems.append("answer_invalid")
-            return None
+        answer = ask_with_one_retry(safe_message, seconds_left)
         # A changed answer is also refused, because it had something that should not be there.
         answer_text = json.dumps(answer)
         blocked, screened = services.screen(answer_text, "OUTPUT")
@@ -81,13 +86,20 @@ def write_draft(message, problems):
             problems.append("answer_blocked")
             return None
         return answer
+    except InvalidAnswer as error:
+        problems.append("answer_invalid")
+        log("answer_rejected", reason=str(error))
+        return None
     except services.ServiceError as error:
         problems.append("assistant_unavailable")
         log("assistant_failed", reason=str(error))
         return None
 
 
-def lambda_handler(event, _context):
+def lambda_handler(event, context):
+    def seconds_left():
+        return context.get_remaining_time_in_millis() / 1000 if context else 29
+
     try:
         original = read_message(event)
     except (ValueError, UnicodeDecodeError) as error:
@@ -110,7 +122,7 @@ def lambda_handler(event, _context):
 
     problems = []
     choice = pick_team(message, problems)
-    draft = write_draft(message, problems)
+    draft = write_draft(message, problems, seconds_left)
     result = {
         "messageId": record["messageId"],
         "status": "READY" if not problems else "NEEDS_PERSON",

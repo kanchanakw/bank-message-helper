@@ -19,9 +19,9 @@
 The pipeline registers a model only if all three rules pass. A person must then approve it. The deployment is a separate GitHub workflow that checks the approval again. GitHub uses short-lived access, so no AWS keys are saved there.
 
 **Foundation model safety**
-- Names, emails, phone, card, account and NIC numbers are hidden before the message is saved or sent to any model. Name detection can miss some names, so the guardrail checks again.
+- Names, emails, phone, card, account and NIC numbers are hidden before the message is saved or sent to any model. Name detection can miss some names, so the guardrail checks again. The ML model gets the text without the tags, because a tag such as [ACCOUNT] changed its choice in our tests.
 - A Bedrock guardrail blocks attacks in the message and unsafe text in the answer.
-- Our code refuses an answer that has wrong fields, is too long, has personal details, asks for a PIN or password, or promises a refund. It tries once more, then stops.
+- Our code refuses an answer that has wrong fields, is too long, has personal details, asks for a PIN or password, or promises a refund. It tries once more if there is time, then stops.
 - Logs never contain the message or the answer.
 
 **When something fails**

@@ -15,6 +15,9 @@ Return JSON with exactly two text fields:
 - nextStep: one safe next step for the staff member, in 30 words or less
 Never ask for a PIN, password, one-time code or card security code. Never promise a refund or a result. Do not invent facts."""
 
+# The longest time to wait for one answer from the foundation model.
+FM_SECONDS = 8
+
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
 
@@ -103,13 +106,13 @@ def _ask_gemini(message):
         data=json.dumps(body).encode("utf-8"),
         headers={"Content-Type": "application/json", "x-goog-api-key": gemini_key()},
     )
-    with urllib.request.urlopen(request, timeout=6) as response:
+    with urllib.request.urlopen(request, timeout=FM_SECONDS) as response:
         result = json.load(response)
     return "".join(part.get("text", "") for part in result["candidates"][0]["content"]["parts"])
 
 
 def _ask_nova(message):
-    response = client("bedrock-runtime", os.environ["NOVA_REGION"], 6).converse(
+    response = client("bedrock-runtime", os.environ["NOVA_REGION"], FM_SECONDS).converse(
         modelId=os.environ["NOVA_MODEL"],
         system=[{"text": PROMPT}],
         messages=[{"role": "user", "content": [{"text": message}]}],
