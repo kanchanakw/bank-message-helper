@@ -116,7 +116,7 @@ The first request works. The second one has no signature, so it gets HTTP 403.
 
 To show a foundation model failure, run `python scripts/demo_failure.py on`. Run it again with `off` when you finish.
 
-## Reused work and my own work
+## Reused work and what is new in this project
 
 | Reused | Source | Licence |
 |---|---|---|
@@ -126,7 +126,7 @@ To show a foundation model failure, run `python scripts/demo_failure.py on`. Run
 
 Changes to the data: the 77 labels were grouped into four teams, an urgent column was added, 1,000 training messages were chosen for each team (1,500 for card, with all urgent messages), and repeated test messages were removed.
 
-New in this project: the bank use case, team groups and urgent rule, three release rules, the rejected model test, training as a processing job, the serverless endpoint, hiding personal details, the bank safety rules, the Gemini connection, the failure handling and the tests. An AI assistant (Claude) helped to write the code and documents.
+New in this project: the bank use case, team groups and urgent rule, three release rules, the rejected model test, training as a processing job, the serverless endpoint, hiding personal details, the bank safety rules, the Gemini connection, the failure handling and the tests.
 
 ## Clean up
 
