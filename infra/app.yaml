@@ -1,0 +1,90 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Bank message helper - API, app and database
+
+Parameters:
+  GuardrailId: {Type: String}
+  GuardrailArn: {Type: String}
+  GuardrailVersion: {Type: String}
+  EndpointName: {Type: String, Default: bank-message-helper}
+  FoundationModelProvider: {Type: String, AllowedValues: [gemini, nova], Default: gemini}
+  GeminiModel: {Type: String, Default: gemini-3.5-flash-lite}
+  GeminiKeyName: {Type: String, Default: /bank-message-helper/gemini-api-key}
+  NovaRegion: {Type: String, Default: us-east-1}
+  NovaModel: {Type: String, Default: amazon.nova-lite-v1:0}
+  ForceFoundationModelFailure:
+    Type: String
+    AllowedValues: ['true', 'false']
+    Default: 'false'
+    Description: Use true only to show the safe failure in the demo
+
+Resources:
+  Api:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      # Requests must be signed with AWS credentials. Other requests get 403.
+      Auth: {EnableIamAuthorizer: true, DefaultAuthorizer: AWS_IAM}
+      DefaultRouteSettings: {ThrottlingBurstLimit: 5, ThrottlingRateLimit: 5}
+
+  Messages:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{AttributeName: messageId, AttributeType: S}]
+      KeySchema: [{AttributeName: messageId, KeyType: HASH}]
+      SSESpecification: {SSEEnabled: false}
+
+  App:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../app/
+      Handler: handler.lambda_handler
+      Runtime: python3.13
+      Timeout: 29
+      MemorySize: 512
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref Messages
+          ENDPOINT_NAME: !Ref EndpointName
+          GUARDRAIL_ID: !Ref GuardrailId
+          GUARDRAIL_VERSION: !Ref GuardrailVersion
+          FM_PROVIDER: !Ref FoundationModelProvider
+          GEMINI_MODEL: !Ref GeminiModel
+          GEMINI_KEY_NAME: !Ref GeminiKeyName
+          NOVA_REGION: !Ref NovaRegion
+          NOVA_MODEL: !Ref NovaModel
+          FORCE_FM_FAILURE: !Ref ForceFoundationModelFailure
+          MINIMUM_SCORE: '0.5'
+      Policies:
+        - Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Action: dynamodb:PutItem
+              Resource: !GetAtt Messages.Arn
+            - Effect: Allow
+              Action: sagemaker:InvokeEndpoint
+              Resource: !Sub 'arn:aws:sagemaker:${AWS::Region}:${AWS::AccountId}:endpoint/${EndpointName}'
+            - Effect: Allow
+              Action: bedrock:ApplyGuardrail
+              Resource: !Ref GuardrailArn
+            - Effect: Allow
+              Action: bedrock:InvokeModel
+              Resource: !Sub 'arn:aws:bedrock:${NovaRegion}::foundation-model/${NovaModel}'
+            - Effect: Allow
+              Action: ssm:GetParameter
+              Resource: !Sub 'arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter${GeminiKeyName}'
+      Events:
+        SendMessage:
+          Type: HttpApi
+          Properties: {ApiId: !Ref Api, Path: /messages, Method: POST}
+
+  AppLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${App}'
+      RetentionInDays: 7
+
+Outputs:
+  MessagesUrl: {Value: !Sub 'https://${Api}.execute-api.${AWS::Region}.amazonaws.com/messages'}
+  FunctionName: {Value: !Ref App}
+  TableName: {Value: !Ref Messages}

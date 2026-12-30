@@ -1,0 +1,32 @@
+name: Train a new model version
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: New model version, for example v2
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  train:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.13'}
+      - run: pip install boto3
+      - uses: aws-actions/configure-aws-credentials@v6.3.0
+        with:
+          role-to-assume: ${{ vars.AWS_TRAIN_ROLE_ARN }}
+          aws-region: ap-south-1
+      - name: Run the SageMaker pipeline
+        env:
+          VERSION: ${{ inputs.version }}
+        run: python -u pipeline/run_pipeline.py "$VERSION" --wait

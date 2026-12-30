@@ -1,0 +1,36 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Bank message helper - serverless endpoint for one approved model version
+
+Parameters:
+  ModelPackageArn:
+    Type: String
+  SageMakerRoleArn:
+    Type: String
+
+Resources:
+  Model:
+    Type: AWS::SageMaker::Model
+    Properties:
+      ExecutionRoleArn: !Ref SageMakerRoleArn
+      PrimaryContainer:
+        ModelPackageName: !Ref ModelPackageArn
+
+  EndpointConfig:
+    Type: AWS::SageMaker::EndpointConfig
+    Properties:
+      ProductionVariants:
+        - VariantName: main
+          ModelName: !GetAtt Model.ModelName
+          InitialVariantWeight: 1
+          # Serverless: there is no charge while the endpoint is idle.
+          ServerlessConfig: {MemorySizeInMB: 2048, MaxConcurrency: 2}
+
+  Endpoint:
+    Type: AWS::SageMaker::Endpoint
+    Properties:
+      EndpointName: bank-message-helper
+      EndpointConfigName: !GetAtt EndpointConfig.EndpointConfigName
+
+Outputs:
+  EndpointName: {Value: !GetAtt Endpoint.EndpointName}
+  ModelPackageArn: {Value: !Ref ModelPackageArn}
