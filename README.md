@@ -8,6 +8,8 @@ A small tool that helps bank support staff handle customer messages.
 
 This is a student project for the Applied AI Deployment assessment. All personal details in the examples are fake.
 
+**Why Gemini?** Amazon Nova was the first choice, but the Bedrock model limits on the new AWS account were 0. Gemini is also a managed foundation model. The app can change to Nova with one setting (`FoundationModelProvider`). The Bedrock guardrail still checks the message and the answer.
+
 ## Architecture
 
 ### Part A: train, approve and deploy the ML model
@@ -49,7 +51,7 @@ flowchart TD
   OUT -. blocked .-> HAND
 ```
 
-The results of all tests are in [docs/evidence](docs/evidence/README.md). The design choices are in the [decision note](docs/decision-note.md).
+The results of all tests are in [docs/evidence](docs/evidence/README.md). The design choices are in the [decision note](docs/decision-note.md) ([PDF](docs/decision-note.pdf)). The project idea is in the [proposal](docs/proposal.md).
 
 ## Folders
 
